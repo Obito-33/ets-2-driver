@@ -103,7 +103,7 @@ async function getSteamProfile(steamId, env) {
 
 async function getTruckersMP(steamId) {
   try {
-    const data = await fetchJson("https://api.truckersmp.com/v2/player/" + encodeURIComponent(steamId));
+    const data = await fetchJson("https://api.truckersmp.com/v2/player/" + encodeURIComponent(steamId), { "User-Agent": "JESUSTYSON-ETS2-Driver-Tracker/1.0 (+https://github.com/Obito-33/ets-2-driver)" });
     const p = data?.response;
     if (!data?.error && p) return {
       status: "connected", source: "TruckersMP API", id: p.id ?? null, username: p.name ?? null,
@@ -114,7 +114,7 @@ async function getTruckersMP(steamId) {
       vtc: p.vtc ?? null, history: Array.isArray(p.vtcHistory) ? p.vtcHistory : null
     };
     return { status: "not_found", source: "TruckersMP API", message: "No public TruckersMP profile was returned." };
-  } catch (error) { return { status: "unavailable", source: "TruckersMP API", message: safeMessage(error) }; }
+  } catch (error) { return { status: "unavailable", source: "TruckersMP API", message: error.status === 403 ? "TruckersMP returned HTTP 403. Its security layer is blocking this server-side request; the official API is temporarily unavailable to this deployment." : safeMessage(error) }; }
 }
 
 async function getTrucklineMP(steamId, env) {
