@@ -1,18 +1,29 @@
-# ROADLOG — ETS2 Driver Logbook
+# ADVANCED ETS2 DRIVER TRACKER
 
-A daily delivery logbook for Euro Truck Simulator drivers. Drivers sign in with Steam, record completed jobs and trip costs, and see their distance, income, expenses, and net profit.
+Roadlog is a responsive driver and fleet dashboard for Euro Truck Simulator 2. It combines a static vanilla HTML/CSS/JavaScript frontend with Supabase Auth, PostgreSQL, private Storage, and an Edge Function. A Python desktop companion can forward real game telemetry from a local ETS2 telemetry server.
 
-## Features
+## Included
 
-- Steam OpenID sign-in identifies each driver's private logbook. It does not need a Steam Web API key.
-- Job entries are linked to the authenticated SteamID64 and are private to that driver.
-- Record route, cargo, truck, distance, income, fuel, toll, ferry, and repair costs.
-- Net profit is calculated from job income minus recorded trip costs.
-- Daily sign-in streak and delivery history are shown on the dashboard.
-- Optional driver profiles can be published separately and saved as PDF from the browser's print dialog.
+- Landing, login, registration, dashboard, drivers, driver detail, trip submission, trip history, tracking status, live map, leaderboard, truck garage, analytics, admin review, settings, and 404 screens.
+- Manual trip submissions with pending/approved/rejected review, optional private image evidence, cost tracking, and approval-aware dashboard totals.
+- PostgreSQL schema and row level security; only approved deliveries count in the leaderboard.
+- A small Python companion and authenticated Edge Function for telemetry. No service role key is exposed in the browser or companion.
+- GitHub Pages workflow and deployment guides.
 
-## Deploy
+## Quick start
 
-The site is served from `public/`; API and Steam OpenID routes run in `src/worker.js`. Driver profiles, hashed login sessions, job logs and daily login records are stored in Cloudflare D1.
+1. Create a Supabase project and apply [`migrations/0003_supabase_tracker.sql`](migrations/0003_supabase_tracker.sql) in its SQL Editor.
+2. Put the project URL and public anon/publishable key in [`public/config.js`](public/config.js). This key is designed to be public; never use the service role key here.
+3. Enable email/password sign-in in Supabase Authentication.
+4. Serve `public/` from GitHub Pages. See [DEPLOYMENT.md](DEPLOYMENT.md).
+5. Deploy the telemetry function if you want desktop tracking. See [SUPABASE_SETUP.md](SUPABASE_SETUP.md) and [TELEMETRY_SETUP.md](TELEMETRY_SETUP.md).
 
-Apply `migrations/0001_portfolios.sql` and then `migrations/0002_driver_logbook.sql` to the D1 database, then deploy the Worker from the connected GitHub repository. No Steam API key or TruckersHub token is required. Job details are entered manually; automatic game tracking would require a separate desktop tracker integration.
+Without Supabase configuration, the landing and authentication setup screens still load, but account-backed pages require a project. No sample trips, drivers, or GPS positions are seeded into production.
+
+## Pages
+
+The interface is hash-routed for reliable GitHub Pages hosting. After signing in, open the left navigation to reach dashboard, drivers, trip submission/history, tracking, live map, leaderboard, garage, analytics, admin review, and settings. Sign-in, registration, landing, and not-found screens are available before authentication.
+
+## Existing project history
+
+The earlier `advanced-ets2-tracker` branch contained a Roadlog manual logbook backed by Cloudflare D1. This branch preserves its delivery-logbook direction and builds the requested Supabase implementation on that history. The repository's `main` branch had subsequent deletion commits; this implementation is on `feature/advanced-ets2-driver-tracker`.
