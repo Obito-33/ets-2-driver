@@ -30,12 +30,12 @@ $("searchForm").addEventListener("submit",async e=>{
 function showError(message){$("searchError").textContent=message;$("searchError").hidden=false}
 function saveHistory(id){let items=JSON.parse(localStorage.getItem("driverSearchHistory")||"[]");items=[id,...items.filter(x=>x!==id)].slice(0,6);localStorage.setItem("driverSearchHistory",JSON.stringify(items));renderHistory()}
 function renderHistory(){const items=JSON.parse(localStorage.getItem("driverSearchHistory")||"[]");$("history").innerHTML=items.length?items.map(x=>`<div class="history-item" data-id="${esc(x)}">${esc(x)}</div>`).join(""):'<span class="muted">No searches yet</span>';document.querySelectorAll(".history-item").forEach(el=>el.onclick=()=>{$("driverInput").value=el.dataset.id;$("searchForm").requestSubmit()})}
-renderHistory();
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const date=v=>v?new Date(v).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"}):"DATA UNAVAILABLE";
 const hours=m=>Number.isFinite(Number(m))? (Number(m)/60).toFixed(1)+" hrs":"DATA UNAVAILABLE";
 const val=v=>v===null||v===undefined||v===""?"DATA UNAVAILABLE":typeof v==="object"?esc(JSON.stringify(v)):esc(v);
 const statusLabel=s=>s==="connected"?"CONNECTED":s==="not_found"?"NOT FOUND":s==="pending"?"INTEGRATION PENDING":"API UNAVAILABLE";
+renderHistory();
 function render(d){
   $("lastUpdated").textContent="LOOKUP · "+new Date(d.queriedAt).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
   $("ovEts").textContent=hours(d.steam?.games?.ets2?.playtimeMinutes);
