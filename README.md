@@ -6,7 +6,7 @@ A source-aware driver profile dashboard for Steam, Euro Truck Simulator 2, Ameri
 
 This repository is configured for Cloudflare Workers static assets. Create a Worker, connect this repository, and set these Worker secrets as needed:
 
-- `STEAM_API_KEY` — required for Steam summaries, vanity URL resolution and owned game data.
+- `STEAM_API_KEY` — optional; enables Steam summaries, vanity URL resolution and owned game data. Without it, search by SteamID64 still checks TruckersMP and TrucklineMP.
 - `TRUCKLINEMP_API_KEY` — optional; increases TrucklineMP public API rate limits.
 
 Deploy with Wrangler:
