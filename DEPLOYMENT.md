@@ -11,7 +11,7 @@ npx wrangler secret put STEAM_API_KEY
 npx wrangler secret put TRUCKLINEMP_API_KEY
 ```
 
-`STEAM_API_KEY` is required for Steam profile, vanity resolution, and owned game calls. `TRUCKLINEMP_API_KEY` is optional; TrucklineMP documents anonymous public requests, while an API key raises rate limits. Never add secret values to source control.
+`STEAM_API_KEY` is optional for Steam profile, vanity resolution, and owned game calls. Without it, Steam data is skipped and multiplayer lookups still run from a SteamID64. Vanity URLs cannot be resolved without it. `TRUCKLINEMP_API_KEY` is optional; TrucklineMP documents anonymous public requests, while an API key raises rate limits. Never add secret values to source control.
 
 ## Integrations
 
