@@ -67,7 +67,7 @@ async function resolveSteam(input, env) {
 }
 
 async function resolveVanity(vanity, env) {
-  if (!env.STEAM_API_KEY) return { ok: false, status: 503, error: "Steam vanity lookup requires the server-side STEAM_API_KEY." };
+  if (!env.STEAM_API_KEY) return { ok: false, status: 400, error: "Without a Steam API key, search by the 17-digit SteamID64. Vanity URLs cannot be resolved." };
   const data = await fetchJson(STEAM + "/ISteamUser/ResolveVanityURL/v1/?key=" + encodeURIComponent(env.STEAM_API_KEY) + "&vanityurl=" + encodeURIComponent(vanity));
   const response = data?.response;
   if (response?.success !== 1 || !/^\d{17}$/.test(response.steamid || "")) return { ok: false, status: 404, error: "That Steam vanity URL could not be resolved." };
@@ -75,7 +75,7 @@ async function resolveVanity(vanity, env) {
 }
 
 async function getSteamProfile(steamId, env) {
-  if (!env.STEAM_API_KEY) return { status: "unavailable", source: "Steam Web API", message: "Set STEAM_API_KEY on the server to enable Steam profile and game data." };
+  if (!env.STEAM_API_KEY) return { status: "pending", source: "Steam Web API", message: "Skipped because no Steam API key is configured. Multiplayer platform searches still run by SteamID64." };
   try {
     const key = encodeURIComponent(env.STEAM_API_KEY);
     const [summaryData, gamesData] = await Promise.all([
