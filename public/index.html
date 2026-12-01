@@ -1,57 +1,15 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b0d10"><meta name="description" content="A source-aware ETS2 driver intelligence dashboard.">
-<title>JESUSTYSON — ETS2 Driver Tracker</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101316">
+<meta name="description" content="Create and share your Euro Truck Simulator driver portfolio.">
+<title>Roadfolio — ETS2 Driver Portfolio</title>
+<link rel="stylesheet" href="/portfolio.css?v=1">
+<script src="/app.js?v=1" defer></script>
 </head>
 <body>
-<div class="app-shell">
-<aside class="sidebar">
-<a class="brand" href="#home"><span class="brand-mark">JT</span><span><b>JESUSTYSON</b><small>DRIVER INTELLIGENCE</small></span></a>
-<div class="side-label">WORKSPACE</div>
-<nav id="navigation">
-<a class="nav-link active" href="#home"><i>⌂</i>Overview</a>
-<a class="nav-link" href="#profile"><i>◉</i>Driver profile</a>
-<a class="nav-link" href="#steam"><i>◈</i>Steam & games</a>
-<a class="nav-link" href="#truckersmp"><i>◌</i>TruckersMP</a>
-<a class="nav-link" href="#trucklinemp"><i>▧</i>TrucklineMP</a>
-<a class="nav-link" href="#haulmp"><i>◇</i>HaulMP</a>
-<a class="nav-link" href="#vtc"><i>▤</i>VTC history</a>
-<a class="nav-link" href="#timeline"><i>⌁</i>Activity timeline</a>
-</nav>
-<div class="sidebar-bottom"><div class="side-label">RECENT SEARCHES</div><div id="history" class="history-list"><span class="muted">No searches yet</span></div><a class="nav-link about-link" href="#about"><i>ⓘ</i>About this project</a><div class="side-foot">DATA WITH PROVENANCE<br><span>Every record names its source.</span></div></div>
-</aside>
-<main class="main">
-<header class="topbar"><button class="mobile-menu" id="menuToggle" aria-label="Toggle navigation">☰</button><div class="crumb">DRIVER INTELLIGENCE <span>/</span> <b id="pageTitle">OVERVIEW</b></div><div class="top-right"><span class="live-dot"></span> API STATUS <span id="apiStatus">CHECKING</span></div></header>
-<div class="content">
-<section id="home" class="page active">
-<div class="hero"><div class="hero-kicker"><span class="live-dot"></span> COMPLETE EURO TRUCK SIMULATOR DRIVER INTELLIGENCE</div><h1>One driver.<br><em>Every mile.</em></h1><p>Unify a driver's publicly available records across Steam and multiplayer platforms. Every field is sourced. Missing data stays missing.</p>
-<form class="search-box" id="searchForm"><span class="search-icon">⌕</span><input id="driverInput" autocomplete="off" placeholder="SteamID64 or Steam profile URL" aria-label="SteamID64 or Steam profile URL"><button type="submit"><span>SEARCH DRIVER</span><b>→</b></button></form><div class="search-hint">17-digit SteamID64 · steamcommunity.com/profiles/... · vanity URL</div><div id="searchError" class="error-banner" hidden></div>
-<div class="platform-strip"><span><b class="brand-steam">◈</b> STEAM</span><span><b class="brand-tmp">◌</b> TRUCKERSMP</span><span><b class="brand-tl">▧</b> TRUCKLINEMP</span><span class="pending"><b>◇</b> HAULMP <small>INTEGRATION PENDING</small></span></div>
-</div>
-<div class="section-head"><div><div class="eyebrow">YOUR DASHBOARD</div><h2>Intelligence overview</h2></div><span class="updated" id="lastUpdated">AWAITING DRIVER SEARCH</span></div>
-<div class="stats-grid">
-<div class="stat-card"><div class="stat-label">ETS2 PLAYTIME <span>STEAM</span></div><strong id="ovEts">—</strong><small>Recorded game time · not driving time</small><div class="stat-icon orange">◈</div></div>
-<div class="stat-card"><div class="stat-label">ATS PLAYTIME <span>STEAM</span></div><strong id="ovAts">—</strong><small>Recorded game time · not driving time</small><div class="stat-icon blue">◈</div></div>
-<div class="stat-card"><div class="stat-label">TRUCKERSMP DISTANCE <span>TRUCKERSMP</span></div><strong id="ovTmpKm">—</strong><small>Platform reported · compatibility unverified</small><div class="stat-icon orange">◌</div></div>
-<div class="stat-card"><div class="stat-label">TRUCKLINEMP DISTANCE <span>TRUCKLINEMP</span></div><strong id="ovTlKm">—</strong><small>Platform reported</small><div class="stat-icon blue">▧</div></div>
-</div>
-<div class="dashboard-grid"><div class="panel"><div class="panel-head"><div><div class="eyebrow">CONNECTED SOURCES</div><h3>Platform connections</h3></div><span class="muted">LIVE LOOKUP</span></div><div id="platformCards" class="platform-cards"><div class="empty-state"><span>◎</span><b>Ready when you are</b><small>Search a driver to inspect their public platform records.</small></div></div></div>
-<div class="panel activity-panel"><div class="panel-head"><div><div class="eyebrow">RECENT SIGNALS</div><h3>Activity timeline</h3></div><a href="#timeline" class="text-link">VIEW ALL →</a></div><div id="miniTimeline" class="mini-timeline"><div class="empty-state compact"><span>⌁</span><small>Verified dates will appear here after a search.</small></div></div></div></div>
-<div class="accuracy-note"><span>ⓘ</span><div><b>Accuracy first</b><p>Steam playtime is not actual driving time. Online status, history and totals are shown only when the platform exposes them. We never infer missing records.</p></div></div>
-</section>
-<section id="profile" class="page"><div class="section-head"><div><div class="eyebrow">DRIVER IDENTITY</div><h2>Driver profile</h2></div></div><div id="profileContent" class="profile-panel empty-panel">Search a SteamID64 to load public profile data.</div></section>
-<section id="steam" class="page"><div class="section-head"><div><div class="eyebrow">SOURCE · STEAM WEB API</div><h2>Steam & game statistics</h2></div></div><div id="steamContent" class="details-grid"></div></section>
-<section id="truckersmp" class="page"><div class="section-head"><div><div class="eyebrow">SOURCE · OFFICIAL API</div><h2>TruckersMP profile</h2></div></div><div id="tmpContent" class="details-grid"></div></section>
-<section id="trucklinemp" class="page"><div class="section-head"><div><div class="eyebrow">SOURCE · PUBLIC REST API</div><h2>TrucklineMP dashboard</h2></div></div><div id="tlContent" class="details-grid"></div></section>
-<section id="haulmp" class="page"><div class="section-head"><div><div class="eyebrow">SOURCE · HAULMP</div><h2>HaulMP integration</h2></div><div class="status-pill pending-pill">INTEGRATION PENDING</div></div><div class="panel pending-panel"><div class="empty-symbol">◇</div><h3>API unavailable</h3><p>No supported public API has been configured for HaulMP. No data is fabricated or scraped.</p><a href="https://haulmp.com/" target="_blank" rel="noreferrer">VISIT HAULMP ↗</a></div></section>
-<section id="vtc" class="page"><div class="section-head"><div><div class="eyebrow">MEMBERSHIP RECORDS</div><h2>VTC history</h2></div></div><div id="vtcContent" class="panel empty-panel">VTC membership records are shown only when provided by a connected public API.</div></section>
-<section id="timeline" class="page"><div class="section-head"><div><div class="eyebrow">CHRONOLOGICAL RECORD</div><h2>Activity timeline</h2></div><div class="legend"><span class="actual-dot"></span> ACTUAL DATA <span class="unavailable-dot"></span> DATA UNAVAILABLE</div></div><div id="timelineContent" class="panel empty-panel">Search a driver to assemble the source-backed timeline.</div></section>
-<section id="about" class="page"><div class="section-head"><div><div class="eyebrow">ABOUT</div><h2>Built around honest data</h2></div></div><div class="panel about-panel"><h3>JESUSTYSON ETS2 DRIVER TRACKER</h3><p>A unified view of publicly available profile data. Each connected API is shown independently, with source attribution and clear availability status.</p><div class="about-list"><div><b>Steam</b><span>Web API. Requires server secret STEAM_API_KEY. Playtime is not driving time.</span></div><div><b>TruckersMP</b><span>Public player API. Responses depend on current endpoint and profile visibility.</span></div><div><b>TrucklineMP</b><span>Documented public REST API. Optional key improves rate limits.</span></div><div><b>HaulMP</b><span>Integration pending; no public API is configured.</span></div></div><p class="muted">Searches are stored in this browser only. Server lookups are cached for five minutes.</p></div></section>
-<footer>JESUSTYSON DRIVER INTELLIGENCE <span>PUBLIC DATA · SOURCE ATTRIBUTED</span></footer>
-</div></main></div><div id="loader" class="loader" hidden><div class="loader-box"><div class="spinner"></div><b>BUILDING DRIVER PROFILE</b><span>Checking public platform records…</span></div></div><script src="/app.js" defer></script>
-</body></html>
+<div id="app"><main class="loading">Loading your driver portfolio…</main></div>
+</body>
+</html>
