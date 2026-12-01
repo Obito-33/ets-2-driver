@@ -17,7 +17,7 @@ npx wrangler secret put TRUCKLINEMP_API_KEY
 
 - **Steam Web API:** summaries, vanity resolution, account creation date, online state, owned ETS2/ATS and recorded playtime. Private or unavailable game/profile data remains unavailable.
 - **TruckersMP:** calls the public player endpoint with the SteamID64 and maps fields returned by that endpoint. API schema changes and source outages are reported per source.
-- **TrucklineMP:** calls the documented public `GET /users/steam/{steamId}` route. Public fields are normalized conservatively; response fields not present stay unavailable.
+- **TrucklineMP:** calls documented public profile, VTC membership, game-stats, achievements, and bans endpoints. When the profile permits, it shows recorded driving time, distance, live presence, recent daily activity, roles, and membership join dates; response fields not present stay unavailable.
 - **HaulMP:** API unavailable / integration pending. No unsupported route or scraping is used.
 - **VTC history:** displayed when membership objects are present in public API responses. Availability varies by source. This project does not infer prior membership.
 - **Caching:** successful normalized lookups are cached at the Cloudflare edge for five minutes; upstream requests time out after eight seconds.
