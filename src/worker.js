@@ -156,7 +156,7 @@ async function fetchJson(target, headers = {}) {
   const response = await fetch(target, { headers: { Accept: "application/json", ...headers }, signal: AbortSignal.timeout(8000) });
   if (response.status === 404) return { error: true, status: 404 };
   if (response.status === 429) throw Object.assign(new Error("Source rate limit reached. Try again in a few minutes."), { status: 429 });
-  if (!response.ok) throw new Error("Source returned HTTP " + response.status + ".");
+  if (!response.ok) throw Object.assign(new Error("Source returned HTTP " + response.status + "."), { status: response.status });
   return response.json();
 }
 function safeMessage(error) { return error?.name === "TimeoutError" ? "Source request timed out." : error?.message || "Source unavailable."; }
