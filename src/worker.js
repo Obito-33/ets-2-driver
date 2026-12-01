@@ -94,7 +94,7 @@ async function finishSteamLogin(request, env) {
   if (!idMatch) return json({ error: "Steam did not return a valid SteamID." }, 400);
   const steamId = idMatch[1];
   const endpoint = url.searchParams.get("openid.op_endpoint") || "";
-  if (!/^https:\/\/steamcommunity\.com\/openid\/login\/?$/i.test(endpoint)) return json({ error: "Unexpected Steam sign-in provider." }, 400);
+  if (!/^https:\/\/steamcommunity\.com\/openid\/(?:login)?\/?$/i.test(endpoint)) return json({ error: "Unexpected Steam sign-in provider." }, 400);
 
   const responseNonce = url.searchParams.get("openid.response_nonce") || "";
   const nonceTime = Date.parse(responseNonce.slice(0, 20));
