@@ -1,0 +1,5 @@
+.env
+public/config.local.js
+companion/.env
+companion/.venv/
+companion/__pycache__/
