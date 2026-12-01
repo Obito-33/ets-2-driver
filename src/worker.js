@@ -84,10 +84,10 @@ async function getSteamProfile(steamId, env) {
     ]);
     const player = summaryData?.response?.players?.[0];
     if (!player) return { status: "not_found", source: "Steam Web API", message: "No public Steam summary was returned. The profile may be private or unavailable." };
-    const games = gamesData?.response?.games || [];
+    const games = gamesData?.response?.games || [];\n    const libraryVisible = player.communityvisibilitystate === 3 || games.length > 0;
     const ets = games.find(game => game.appid === APP_IDS.ets2);
     const ats = games.find(game => game.appid === APP_IDS.ats);
-    const game = item => item ? { owned: true, playtimeMinutes: item.playtime_forever ?? null, lastPlayed: item.rtime_last_played ? new Date(item.rtime_last_played * 1000).toISOString() : null } : { owned: false, playtimeMinutes: null, lastPlayed: null };
+    const game = item => item ? { owned: true, playtimeMinutes: item.playtime_forever ?? null, lastPlayed: item.rtime_last_played ? new Date(item.rtime_last_played * 1000).toISOString() : null } : libraryVisible ? { owned: false, playtimeMinutes: null, lastPlayed: null } : { owned: null, playtimeMinutes: null, lastPlayed: null };
     return {
       status: "connected", source: "Steam Web API", id: player.steamid, username: player.personaname,
       avatar: player.avatarfull, profileUrl: player.profileurl, visibility: player.communityvisibilitystate,
@@ -118,20 +118,35 @@ async function getTruckersMP(steamId) {
 
 async function getTrucklineMP(steamId, env) {
   try {
-    const headers = { Accept: "application/json" };
+    const headers = {};
     if (env.TRUCKLINEMP_API_KEY) headers.Authorization = "Bearer " + env.TRUCKLINEMP_API_KEY;
-    const data = await fetchJson("https://api.trucklinemp.com/users/steam/" + encodeURIComponent(steamId), headers);
-    const p = data?.data ?? data?.user ?? data;
-    if (!p || data?.error || data?.code === "NOT_FOUND") return { status: "not_found", source: "TrucklineMP Public API", message: "No public TrucklineMP profile was returned." };
+    const base = "https://api.trucklinemp.com";
+    const profileResponse = await fetchJson(base + "/users/steam/" + encodeURIComponent(steamId), headers);
+    const p = profileResponse?.user;
+    if (!p) return { status: "not_found", source: "TrucklineMP Public API", message: "No public TrucklineMP profile was returned." };
+    const id = p.id ?? p.handle ?? p.webId;
+    const [vtcs, game, achievements, bans] = await Promise.all([
+      fetchJson(base + "/users/" + encodeURIComponent(id) + "/vtcs", headers).catch(() => null),
+      fetchJson(base + "/users/" + encodeURIComponent(id) + "/game-stats", headers).catch(() => null),
+      fetchJson(base + "/users/" + encodeURIComponent(id) + "/achievements", headers).catch(() => null),
+      fetchJson(base + "/users/" + encodeURIComponent(id) + "/bans", headers).catch(() => null)
+    ]);
+    const stats = game?.visible ? game.stats : null;
     return {
-      status: "connected", source: "TrucklineMP Public API", id: p.id ?? p.userId ?? null,
-      username: p.username ?? p.name ?? p.handle ?? null, steamId: p.steamId ?? steamId,
-      profileUrl: p.id ? "https://trucklinemp.com/users/" + p.id : null,
-      registeredAt: p.createdAt ?? p.registeredAt ?? null,
-      totalKilometres: p.totalKilometres ?? p.totalKm ?? p.statistics?.totalKilometres ?? null,
-      statistics: p.statistics ?? null, bans: p.bans ?? null, vtc: p.vtc ?? null,
-      history: p.vtcHistory ?? p.vtcMemberships ?? null, achievements: p.achievements ?? null,
-      lastActivity: p.lastActivity ?? p.lastOnline ?? null, rawProfile: p
+      status: "connected", source: "TrucklineMP Public API", id, webId: p.webId ?? null,
+      username: p.name ?? p.handle ?? null, steamId: p.steamId ?? steamId,
+      profileUrl: p.handle ? "https://trucklinemp.com/user/" + encodeURIComponent(p.handle) : null,
+      registeredAt: p.createdAt ?? null, gameVisible: game?.visible === true,
+      totalKilometres: stats?.totals?.distanceMeters != null ? stats.totals.distanceMeters / 1000 : null,
+      drivingSeconds: stats?.totals?.secondsDriving ?? null,
+      onlineSeconds: stats?.totals?.secondsOnline ?? null,
+      sessions: stats?.totals?.sessions ?? null, firstSeenAt: stats?.totals?.firstSeenAt ?? null,
+      lastActivity: stats?.totals?.lastSeenAt ?? null, online: stats?.online ?? null,
+      statistics: stats?.totals ?? null, vtc: p.vtc ?? null,
+      history: vtcs?.memberships ?? (p.vtc ? [p.vtc] : []),
+      achievements: achievements?.achievements ?? null,
+      bans: bans ? { active: bans.active, pastCount: bans.pastCount, history: bans.history } : null,
+      sourceLinks: { liveMap: game?.showOnMap ? "https://trucklinemp.com/map" : null }
     };
   } catch (error) { return { status: "unavailable", source: "TrucklineMP Public API", message: safeMessage(error) }; }
 }
