@@ -21,7 +21,7 @@ async function driver(url, env, ctx) {
   const identity = await resolveSteam(raw, env);
   if (!identity.ok) return json({ error: identity.error }, identity.status || 400);
   const steamId = identity.steamId;
-  const key = new Request(new URL("/api/driver?id=" + steamId, url.origin), requestHeaders(url));
+  const key = new Request(new URL("/api/driver?id=" + steamId + "&cacheVersion=2", url.origin), requestHeaders(url));
   const cache = caches.default;
   const cached = await cache.match(key);
   if (cached) return cached;
