@@ -84,7 +84,8 @@ async function getSteamProfile(steamId, env) {
     ]);
     const player = summaryData?.response?.players?.[0];
     if (!player) return { status: "not_found", source: "Steam Web API", message: "No public Steam summary was returned. The profile may be private or unavailable." };
-    const games = gamesData?.response?.games || [];\n    const libraryVisible = player.communityvisibilitystate === 3 || games.length > 0;
+    const games = gamesData?.response?.games || [];
+    const libraryVisible = player.communityvisibilitystate === 3 || games.length > 0;
     const ets = games.find(game => game.appid === APP_IDS.ets2);
     const ats = games.find(game => game.appid === APP_IDS.ats);
     const game = item => item ? { owned: true, playtimeMinutes: item.playtime_forever ?? null, lastPlayed: item.rtime_last_played ? new Date(item.rtime_last_played * 1000).toISOString() : null } : libraryVisible ? { owned: false, playtimeMinutes: null, lastPlayed: null } : { owned: null, playtimeMinutes: null, lastPlayed: null };
