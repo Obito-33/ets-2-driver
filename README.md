@@ -1,24 +1,17 @@
-# JESUSTYSON ETS2 Driver Tracker
+# ROADFOLIO — ETS2 Driver Portfolio
 
-A source-aware driver profile dashboard for Steam, Euro Truck Simulator 2, American Truck Simulator, TruckersMP and TrucklineMP.
+A public portfolio site for Euro Truck Simulator drivers. Anyone can sign in with Steam, create their own page, choose what to publish, and share a personal link.
+
+## Features
+
+- Steam OpenID sign-in verifies who owns each portfolio. It does not need a Steam Web API key.
+- Each driver edits only the profile linked to their authenticated SteamID64.
+- Portfolios are private until their owner chooses to publish them.
+- Public pages use the URL \`/driver/<SteamID64>\`.
+- Steam playtime is not fetched automatically. A Steam Web API key is only needed for a future automatic stats integration.
 
 ## Deploy
 
-This repository is configured for Cloudflare Workers static assets. Create a Worker, connect this repository, and set these Worker secrets as needed:
+The site is served from \`public/\`; API and Steam OpenID routes run in \`src/worker.js\`. Portfolio records and hashed login sessions are kept in the Cloudflare D1 database \`ets2-driver-portfolios\`.
 
-- `STEAM_API_KEY` — optional; enables Steam summaries, vanity URL resolution and owned game data. Without it, search by SteamID64 still checks TruckersMP and TrucklineMP.
-- `TRUCKLINEMP_API_KEY` — optional; increases TrucklineMP public API rate limits.
-
-Deploy with Wrangler:
-
-```sh
-npx wrangler deploy
-```
-
-Or use the Cloudflare dashboard to connect the Git repository. The site is served from `public/`; API requests are handled by `src/worker.js`.
-
-## Data and limitations
-
-Steam playtime is recorded game time, not verified driving time. Public/private visibility and the source APIs determine which fields are available. TruckersMP and TrucklineMP are queried independently. HaulMP is marked **Integration pending** because no supported public API is configured. VTC history is displayed only when returned by a platform API; the app does not infer past memberships.
-
-See [DEPLOYMENT.md](DEPLOYMENT.md) for setup and API notes.
+Apply the database schema once in D1 Console by running \`migrations/0001_portfolios.sql\`, then deploy the Worker from the connected GitHub repository. No Steam API key or other sign-in secret is required.
