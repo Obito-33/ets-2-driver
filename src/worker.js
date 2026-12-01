@@ -143,7 +143,7 @@ async function getTrucklineMP(steamId, env) {
       onlineSeconds: stats?.totals?.secondsOnline ?? null,
       sessions: stats?.totals?.sessions ?? null, firstSeenAt: stats?.totals?.firstSeenAt ?? null,
       lastActivity: stats?.totals?.lastSeenAt ?? null, online: stats?.online ?? null,
-      statistics: stats?.totals ?? null, vtc: p.vtc ?? null,
+      statistics: stats?.totals ?? null, activityDays: stats?.days ?? [], vtc: p.vtc ?? null,
       history: vtcs?.memberships ?? (p.vtc ? [p.vtc] : []),
       achievements: achievements?.achievements ?? null,
       bans: bans ? { active: bans.active, pastCount: bans.pastCount, history: bans.history } : null,
