@@ -20,7 +20,7 @@ $("searchForm").addEventListener("submit",async e=>{
   if(!input){showError("Enter a SteamID64 or Steam profile URL.");return}
   $("loader").hidden=false;
   try{
-    const response=await fetch("/api/driver?id="+encodeURIComponent(input));
+    const response=await fetch("/api/driver?id="+encodeURIComponent(input),{cache:"no-store"});
     const data=await response.json();
     if(!response.ok) throw new Error(data.error||"Search failed.");
     current=data; saveHistory(data.steamId); render(data); location.hash="#profile";
